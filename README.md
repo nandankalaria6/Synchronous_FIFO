@@ -14,16 +14,19 @@ Sustained write & periodic read: Keeps wr_en = 1 while incrementing data_in on e
 
 Console & Waveform Visibility: Logs internal pointers (w_ptr, r_ptr, count) alongside top-level flags via $monitor and dumps full signal hierarchy to sync_FIFO_tb.vcd.
 
+## FPGA Implementation (VSDSquadron FPGA Mini)
 
-## Running and Simulating
-// requires Iverilog and GTKwave
-# Compile, run simulation, and launch GTKWave
-make
+`fpga/top.v` wraps `sync_FIFO` for the **Lattice iCE40UP5K-SG48** using the internal oscillator (`SB_HFOSC` at 12 MHz), a power-on reset counter, and a 1 Hz enable strobe so fill-then-drain behavior (`full`, `empty`, and `dbg_out[3:0]`) is visible on the onboard RGB LEDs and header pins via `fpga/board.pcf`.
 
-# Compile and run simulation only
-make sim
 
-# Open the generated VCD file in GTKWave
-make wave
+### FPGA & Makefile Commands
+
+| Command | Action |
+| :--- | :--- |
+| `make sim` | Compile and run the `iverilog` testbench |
+| `make wave` | Open `sync_FIFO_tb.vcd` in GTKWave |
+| `make fpga` | Synthesize (`yosys`), place-and-route (`nextpnr-ice40`), and pack `top.bin` |
+| `make flash` | Build `fpga` target and program the board with `iceprog` |
+| `make clean` | Remove simulation and FPGA build artifacts |
 
 
