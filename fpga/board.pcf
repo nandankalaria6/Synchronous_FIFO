@@ -1,0 +1,10 @@
+# Onboard RGB LED pins on VSDSquadron FPGA Mini (iCE40UP5K-SG48)
+set_io led_full 26
+set_io led_empty 27
+set_io led_b 39
+
+#header GPIO pins for inspecting lower 4 bits of data_out with LEDs
+set_io dbg_out[0] 9
+set_io dbg_out[1] 10
+set_io dbg_out[2] 11
+set_io dbg_out[3] 12
