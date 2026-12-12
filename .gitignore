@@ -1,0 +1,12 @@
+# Simulation artifacts
+*.vpp
+*.vcd
+
+# FPGA synthesis / place-and-route / bitstream artifacts
+*.json
+*.asc
+*.bin
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
